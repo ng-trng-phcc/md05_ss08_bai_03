@@ -14,7 +14,7 @@
 - Daemon data root: `/tmp/opencode/md05_ss08_bai_03/rootless-engine/data`, isolated from the previously running shared SQL Server workload.
 - Platform: `linux/amd64`; storage driver `overlayfs`.
 - Local tag: `rikkei-ss08-bai03-service:1.0.0`.
-- Final local image ID: `sha256:292a4c2a07f0aed63502831736484eb1b9b90f8ceb64a4d5ce26e87017bd54b9`.
+- Final local image ID after verifying the registry tag and aligning the assignment-specific local tag: `sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f`.
 - Docker inspect size: 391,765,578 bytes (392 MB rounded in image listing; content size reported about 132 MB).
 - Runtime user: `10001:10001`; entrypoint `java -jar app.jar`.
 - OCI labels include source repo, version 1.0.0, truthful user-service/assignment-alias description, and original source commit.

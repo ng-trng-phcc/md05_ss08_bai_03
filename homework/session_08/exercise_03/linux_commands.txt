@@ -42,6 +42,8 @@ docker image ls -q | wc -l
 docker build --progress=plain --tag rikkei-ss08-bai03-service:1.0.0 .
 docker image inspect rikkei-ss08-bai03-service:1.0.0 --format 'ID={{.Id}} OS={{.Os}} ARCH={{.Architecture}} SIZE={{.Size}} USER={{.Config.User}} ENTRYPOINT={{json .Config.Entrypoint}} LABELS={{json .Config.Labels}}'
 docker image ls --filter reference=rikkei-ss08-bai03-service:1.0.0
+docker tag ghcr.io/ng-trng-phcc/payment-service:1.0.0 rikkei-ss08-bai03-service:1.0.0  # actual final local tag alignment, no rebuild
+docker image inspect rikkei-ss08-bai03-service:1.0.0 ghcr.io/ng-trng-phcc/payment-service:1.0.0 --format '{{.RepoTags}} | {{.Id}} | {{.Os}}/{{.Architecture}}'  # both resolve to sha256:be9ea558...
 
 [6] Authentication, collision check, image tagging and push (actual)
 export DOCKER_HOST=unix:///tmp/opencode/md05_ss08_bai_03/rootless-engine/runtime/docker.sock
