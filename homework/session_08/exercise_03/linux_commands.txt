@@ -1,0 +1,66 @@
+Rikkei DevOps / Module 05 / Session 08 / Exercise 03
+Commands below are actual executed commands unless explicitly marked as planned. Secret values are never recorded.
+
+[1] Host preflight (actual)
+cat /etc/os-release
+free -h
+df -h /
+docker version
+docker info
+docker buildx version
+git --version
+gh --version
+gh auth status
+gh api user --jq .login
+
+[2] Source discovery / provenance (actual)
+git -C /home/white_ember/DevOps-Lab/md05_ss07_bai_03 log -1 --format='%H %s'
+grep -RniE 'payment-service|substitut|user-service|QuickBite|5734a76' /home/white_ember/DevOps-Lab/md05_ss07_bai_03/README.md /home/white_ember/DevOps-Lab/md05_ss07_bai_03/docs
+git -C /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04 rev-parse 5734a76ee28cc9a4fd164294fc3ac2b0080b2b9a
+git -C /home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04 archive 5734a76ee28cc9a4fd164294fc3ac2b0080b2b9a user-service | tar -x -C /home/white_ember/DevOps-Lab/md05_ss08_bai_03 --strip-components=1
+
+[3] Gradle source build (actual)
+export JAVA_HOME=/tmp/opencode/md05_ss08_bai_03/toolchains/jdk-17.0.21.1+2
+export PATH="$JAVA_HOME/bin:$PATH"
+chmod +x ./gradlew
+./gradlew --version
+./gradlew --no-daemon --max-workers=2 clean bootJar
+ls -lh build/libs/user-service.jar
+sha256sum build/libs/user-service.jar
+jar tf build/libs/user-service.jar | grep -E 'BOOT-INF/classes/com/quickbite/user_service/UserServiceApplication.class|BOOT-INF/classes/application.yml'
+
+[4] Assignment-isolated rootless Docker Engine preflight (actual)
+base=/tmp/opencode/md05_ss08_bai_03/rootless-engine
+export DOCKER_HOST="unix://$base/runtime/docker.sock"
+export DOCKER_CONFIG="$base/config"
+docker version
+docker info --format 'Name={{.Name}} OS={{.OperatingSystem}} Root={{.DockerRootDir}} Driver={{.Driver}} Mem={{.MemTotal}} CPUs={{.NCPU}}'
+docker ps -q | wc -l
+docker image ls -q | wc -l
+
+[5] Docker build (actual; successful)
+docker build --progress=plain --tag rikkei-ss08-bai03-service:1.0.0 .
+docker image inspect rikkei-ss08-bai03-service:1.0.0 --format 'ID={{.Id}} OS={{.Os}} ARCH={{.Architecture}} SIZE={{.Size}} USER={{.Config.User}} ENTRYPOINT={{json .Config.Entrypoint}} LABELS={{json .Config.Labels}}'
+docker image ls --filter reference=rikkei-ss08-bai03-service:1.0.0
+
+[6] Authentication, collision check, image tagging and push (actual)
+export DOCKER_HOST=unix:///tmp/opencode/md05_ss08_bai_03/rootless-engine/runtime/docker.sock
+./scripts/authenticate-and-check-package.sh  # hidden prompt; Login Succeeded; API returned no existing payment-service
+docker tag rikkei-ss08-bai03-service:1.0.0 ghcr.io/ng-trng-phcc/payment-service:1.0.0
+docker image inspect rikkei-ss08-bai03-service:1.0.0 --format '{{.Id}}'
+docker image inspect ghcr.io/ng-trng-phcc/payment-service:1.0.0 --format '{{.Id}}'
+docker push ghcr.io/ng-trng-phcc/payment-service:1.0.0  # SUCCESS; digest sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f; size 856
+docker buildx imagetools inspect ghcr.io/ng-trng-phcc/payment-service:1.0.0  # verified OCI index and amd64 manifest
+docker pull ghcr.io/ng-trng-phcc/payment-service:1.0.0  # SUCCESS authenticated; later SUCCESS anonymously with empty DOCKER_CONFIG
+docker pull ghcr.io/ng-trng-phcc/payment-service@sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f  # SUCCESS authenticated and anonymously
+docker logout ghcr.io
+
+Package URL: https://github.com/users/ng-trng-phcc/packages/container/package/payment-service
+Package ID: 18385398; version ID: 1843804590; tag: 1.0.0
+Published digest: sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f (manifest size 856 bytes)
+Visibility is Public; package is linked to the assignment repository. Anonymous tag and digest pulls both succeeded using an empty Docker config. Assignment PAT Docker config was logged out and removed. No credential value is included in this file.
+
+[7] Anonymous post-publication verification (actual; empty Docker config)
+DOCKER_CONFIG=/tmp/opencode/md05_ss08_bai_03/anonymous-docker-config docker buildx imagetools inspect ghcr.io/ng-trng-phcc/payment-service:1.0.0
+DOCKER_CONFIG=/tmp/opencode/md05_ss08_bai_03/anonymous-docker-config docker pull ghcr.io/ng-trng-phcc/payment-service:1.0.0
+DOCKER_CONFIG=/tmp/opencode/md05_ss08_bai_03/anonymous-docker-config docker pull ghcr.io/ng-trng-phcc/payment-service@sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f

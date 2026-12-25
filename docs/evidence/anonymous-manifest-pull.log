@@ -1,0 +1,17 @@
+Anonymous verification used a fresh empty Docker CLI config directory and the assignment-only rootless daemon.
+
+$ docker buildx imagetools inspect ghcr.io/ng-trng-phcc/payment-service:1.0.0
+Name: ghcr.io/ng-trng-phcc/payment-service:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest: sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f
+linux/amd64 manifest: sha256:75e3c007db82899df1ed47eecdfd8b697daab2be091a302ac035e3a19fddfdf4
+attestation manifest: sha256:5d7a71bfeace0ff6d07902844ab7e7b6828fff0ff8394388b4d83eac467b8580
+
+$ docker pull ghcr.io/ng-trng-phcc/payment-service:1.0.0
+1.0.0: Pulling from ng-trng-phcc/payment-service
+Digest: sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f
+Status: Image is up to date
+
+$ docker pull ghcr.io/ng-trng-phcc/payment-service@sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f
+Digest: sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f
+Status: Image is up to date
