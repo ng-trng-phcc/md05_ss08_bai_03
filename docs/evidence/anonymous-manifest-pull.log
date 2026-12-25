@@ -1,4 +1,4 @@
-Anonymous verification used a fresh empty Docker CLI config directory and the assignment-only rootless daemon.
+Anonymous verification used a fresh empty Docker CLI config directory.
 
 $ docker buildx imagetools inspect ghcr.io/ng-trng-phcc/payment-service:1.0.0
 Name: ghcr.io/ng-trng-phcc/payment-service:1.0.0

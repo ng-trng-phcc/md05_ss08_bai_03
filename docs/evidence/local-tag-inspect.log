@@ -1,0 +1,3 @@
+rikkei-ss08-bai03-service:1.0.0 be9ea5586b30 392MB
+ID=sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f ARCH=linux/amd64 SIZE=391765578 USER=10001:10001 ENTRYPOINT=["java","-jar","app.jar"]
+ID=sha256:be9ea5586b301d65b0860a98d5f7a92eeabc465dca2f7496f5872ec8944ce41f ARCH=linux/amd64 SIZE=391765578 USER=10001:10001 ENTRYPOINT=["java","-jar","app.jar"]
